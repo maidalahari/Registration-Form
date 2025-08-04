@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Form</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: lavender;
+      font-family: Arial, sans-serif;
+    }
+    .content {
+      text-align: center;
+      padding: 40px 20px 10px;
+      color: #4B0082;
+    }
+    .content h1 {
+      margin-bottom: 0;
+    }
+    .form-container {
+      max-width: 400px;
+      margin: 20px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      color: #555;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #9370DB;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #7b5fc3;
+    }
+    .thank-you {
+      text-align: center;
+      margin-top: 40px;
+      color: green;
+      font-size: 18px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <h1>Registration Form</h1>
+  </div>
+
+  <div class="form-container" id="formContainer">
+    <form id="registrationForm" onsubmit="showThankYou(event)">
+      <label for="firstname">First Name</label>
+      <input type="text" id="firstname" name="firstname" required>
+
+      <label for="lastname">Last Name</label>
+      <input type="text" id="lastname" name="lastname" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="address">Address</label>
+      <input type="text" id="address" name="address" required>
+
+      <label for="contact">Contact Number</label>
+      <input type="tel" id="contact" name="contact" pattern="[0-9]{10}" required>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <div class="thank-you" id="thankYouMessage">Thank you for registering!</div>
+
+  <script>
+    function showThankYou(event) {
+      event.preventDefault();
+      document.getElementById('formContainer').style.display = 'none';
+      document.getElementById('thankYouMessage').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
